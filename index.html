@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVG National Trust — Heritage of Saint Vincent &amp; the Grenadines</title>
+<meta name="description" content="Established 1969. The St. Vincent and the Grenadines National Trust preserves the cultural, natural and architectural heritage of SVG, headquartered at the Carnegie Building, Heritage Square, Kingstown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --basalt:#14140f;
+    --basalt-2:#1d1d15;
+    --ash:#7a7566;
+    --parchment:#f0e6d2;
+    --gold:#c89b3c;
+    --teal:#1f6f78;
+    --coral:#b23a2e;
+    --ink-soft: rgba(240,230,210,0.72);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--basalt);
+    color:var(--parchment);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    color:var(--gold);
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(20,20,15,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(200,155,60,0.18);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:68px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem;}
+  .brand-mark{width:30px; height:30px; flex-shrink:0;}
+  nav ul{list-style:none; display:flex; gap:28px;}
+  nav a{font-size:0.86rem; text-decoration:none; color:var(--ink-soft); transition:color .2s;}
+  nav a:hover, nav a:focus-visible{color:var(--gold);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--parchment); font-size:1.4rem; cursor:pointer;}
+
+  @media (max-width:800px){
+    nav ul{
+      position:fixed; top:68px; right:0; left:0;
+      flex-direction:column; gap:0;
+      background:var(--basalt-2);
+      transform:translateY(-140%);
+      transition:transform .25s ease;
+      border-bottom:1px solid rgba(200,155,60,0.18);
+    }
+    nav ul.open{transform:translateY(0);}
+    nav ul li{border-top:1px solid rgba(255,255,255,0.06);}
+    nav ul li a{display:block; padding:16px 28px;}
+    .nav-toggle{display:block;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:flex-end;
+    padding-top:68px;
+    overflow:hidden;
+  }
+  .hero-sky{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(200,155,60,0.28), transparent 60%),
+      linear-gradient(180deg, #0c0c09 0%, #1a1913 45%, #14140f 100%);
+  }
+  .hero-ridge{position:absolute; bottom:0; left:0; width:100%; display:block;}
+  .hero-content{position:relative; z-index:2; padding-bottom:9vh; width:100%;}
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.02;
+    max-width:820px;
+    color:var(--parchment);
+  }
+  .hero h1 em{font-style:italic; color:var(--gold);}
+  .hero p{max-width:520px; margin-top:20px; color:var(--ink-soft); font-size:1.05rem;}
+  .hero-actions{display:flex; gap:16px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:13px 26px; font-size:0.86rem;
+    font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:0.06em;
+    text-decoration:none; border-radius:2px; transition:all .2s;
+  }
+  .btn-gold{background:var(--gold); color:var(--basalt);}
+  .btn-gold:hover{background:#dcaf4f;}
+  .btn-line{border:1px solid rgba(240,230,210,0.4); color:var(--parchment);}
+  .btn-line:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* SECTIONS */
+  section{padding:110px 0;}
+  .section-alt{background:var(--basalt-2);}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.8rem, 3.4vw, 2.6rem); margin-top:10px;}
+  .section-head p{color:var(--ink-soft); margin-top:16px;}
+
+  /* ABOUT / STATS */
+  .stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:56px;}
+  .stat{border-top:1px solid rgba(200,155,60,0.3); padding-top:16px;}
+  .stat b{display:block; font-family:'Fraunces', serif; font-size:2rem; color:var(--gold);}
+  .stat span{font-size:0.82rem; color:var(--ink-soft);}
+  @media (max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr);}}
+
+  /* HERITAGE */
+  .heritage-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:start;}
+  .heritage-grid h3{font-size:1.5rem; margin-bottom:14px;}
+  .heritage-grid p + p{margin-top:14px;}
+  .quote-panel{
+    background:rgba(178,58,46,0.08); border:1px solid rgba(178,58,46,0.35);
+    padding:32px; border-radius:2px;
+  }
+  .quote-panel .eyebrow{color:var(--coral);}
+  .quote-panel blockquote{font-family:'Fraunces', serif; font-style:italic; font-size:1.2rem; margin:14px 0; line-height:1.5;}
+  .quote-panel cite{font-size:0.8rem; color:var(--ink-soft); font-style:normal;}
+  @media (max-width:820px){.heritage-grid{grid-template-columns:1fr;}}
+
+  /* MAP / PARISHES */
+  .map-shell{
+    display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center;
+  }
+  #island-map{width:100%; height:auto; display:block;}
+  .parish-node{cursor:pointer;}
+  .parish-node.active, .parish-node:hover{background:var(--gold); border-color:var(--gold) !important; color:var(--basalt) !important;}
+  .parish-panel{
+    background:var(--basalt-2); border:1px solid rgba(200,155,60,0.22);
+    padding:32px; min-height:280px; border-radius:2px;
+  }
+  .parish-panel h3{font-size:1.4rem; color:var(--gold); margin-bottom:4px;}
+  .parish-panel .eyebrow{margin-bottom:12px; display:block;}
+  .parish-panel p{color:var(--ink-soft); font-size:0.95rem;}
+  @media (max-width:900px){.map-shell{grid-template-columns:1fr;}}
+
+  /* CONSERVATION CARDS */
+  .card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .card{
+    background:var(--basalt-2); border:1px solid rgba(255,255,255,0.06);
+    padding:28px; border-radius:2px; transition:border-color .2s;
+  }
+  .card:hover{border-color:rgba(200,155,60,0.4);}
+  .card .eyebrow{display:block; margin-bottom:12px;}
+  .card h3{font-size:1.15rem; margin-bottom:10px;}
+  .card p{color:var(--ink-soft); font-size:0.92rem;}
+  @media (max-width:860px){.card-grid{grid-template-columns:1fr;}}
+
+  /* TRUSTEES */
+  .trustee-list{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.08); margin-top:40px;}
+  .trustee{background:var(--basalt); padding:24px;}
+  .trustee b{font-family:'Fraunces', serif; display:block; font-size:1.05rem;}
+  .trustee span{font-size:0.82rem; color:var(--gold); font-family:'IBM Plex Mono', monospace;}
+  @media (max-width:760px){.trustee-list{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){.trustee-list{grid-template-columns:1fr;}}
+
+  /* GET INVOLVED */
+  .involve-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.08);}
+  .involve-card{background:var(--basalt-2); padding:32px; text-align:center;}
+  .involve-card .amt{font-family:'Fraunces', serif; font-size:1.8rem; color:var(--gold);}
+  @media (max-width:800px){.involve-grid{grid-template-columns:1fr;}}
+
+  /* CONTACT / FOOTER */
+  footer{background:#0c0c09; padding:70px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;}
+  footer h4{font-size:0.95rem; color:var(--gold); margin-bottom:16px; font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:0.08em; font-weight:500;}
+  footer ul{list-style:none;}
+  footer li{margin-bottom:8px; font-size:0.9rem; color:var(--ink-soft);}
+  footer a{text-decoration:none;}
+  footer a:hover{color:var(--gold);}
+  .footer-bottom{margin-top:50px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.78rem; color:var(--ash);}
+  @media (max-width:760px){.footer-grid{grid-template-columns:1fr; gap:32px;}}
+
+  .placeholder-note{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--coral);
+    border:1px dashed rgba(178,58,46,0.5); padding:3px 8px; display:inline-block; margin-left:8px; vertical-align:middle;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <path d="M20 3 L34 33 L6 33 Z" fill="none" stroke="#c89b3c" stroke-width="2"/>
+        <path d="M20 3 L24 20 L20 33 L16 20 Z" fill="#c89b3c"/>
+      </svg>
+      SVG National Trust
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <ul id="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#heritage">Heritage</a></li>
+      <li><a href="#parishes">Parishes</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#conservation">Conservation</a></li>
+      <li><a href="#involved">Get Involved</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-sky"></div>
+  <svg class="hero-ridge" viewBox="0 0 1200 260" preserveAspectRatio="none">
+    <path d="M0,260 L0,180 L120,140 L220,190 L340,90 L430,170 L520,40 L560,60 L610,150 L720,110 L820,180 L900,130 L1000,190 L1080,150 L1200,200 L1200,260 Z" fill="#0c0c09"/>
+    <path d="M480,40 Q520,20 560,60" fill="none" stroke="#c89b3c" stroke-width="1.5" opacity="0.5"/>
+  </svg>
+  <div class="wrap hero-content">
+    <span class="eyebrow">Established 1969 by Act of the Legislature</span>
+    <h1>Guarding the ridge of <em>La Soufrière</em><br>and the reefs of the Grenadines.</h1>
+    <p>The St. Vincent and the Grenadines National Trust preserves the cultural, natural and architectural heritage of the mainland and its thirty-two islands and cays — housed in the historic Carnegie Building on Heritage Square, Kingstown.</p>
+    <div class="hero-actions">
+      <a href="#involved" class="btn btn-gold">Support the Trust</a>
+      <a href="#heritage" class="btn btn-line">Explore our heritage</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About the Trust</span>
+      <h2>One archipelago, one inheritance.</h2>
+      <p>Established by an Act of the Legislature in 1969, the St. Vincent and the Grenadines National Trust has at its heart the preservation of the cultural, natural and architectural heritage of St. Vincent. After a period of dormancy, Cabinet appointed a Board of Trustees to revitalise the Trust, working alongside the Ministry of Tourism, Sports and Culture to rebuild national pride and identity through our shared heritage. The Trust is funded in part by Government, in part by membership fees, and in part by donations and museum admission.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>1969</b><span>Established by Act of the Legislature</span></div>
+      <div class="stat"><b>1909</b><span>Carnegie Building constructed as public library</span></div>
+      <div class="stat"><b>6</b><span>Parishes, from Charlotte to the Grenadines</span></div>
+      <div class="stat"><b>$5 EC</b><span>Museum admission ($2 US)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="heritage">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Heritage &amp; Culture</span>
+      <h2>The legacy of Satuye.</h2>
+    </div>
+    <div class="heritage-grid">
+      <div>
+        <h3>Joseph Chatoyer, Satuye</h3>
+        <p>Chatoyer — known to the Kalinago and Garifuna as Satuye — led the resistance against British colonial expansion in the late eighteenth century, uniting Black and Yellow Carib communities in defence of Vincentian land. He fell at Dorsetshire Hill in 1795 and is honoured today as the nation's first National Hero.</p>
+        <p>Following the Second Carib War, thousands of Garifuna people were forcibly exiled to Balliceaux in 1796, an event of profound and lasting significance to Vincentian and wider Caribbean history. The Trust supports research, oral history and public education around this history, in partnership with historians, archivists and Garifuna community organisations across the region.</p>
+      </div>
+      <div class="quote-panel">
+        <span class="eyebrow">Living memory</span>
+        <blockquote>"The mountain remembers what the record books leave out."</blockquote>
+        <cite>— from oral histories gathered across the windward Kalinago-Garifuna communities</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parishes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Six Parishes</span>
+      <h2>From Charlotte to the Grenadines.</h2>
+      <p>Select a parish marker to read about its heritage sites and current priorities.</p>
+    </div>
+    <div class="map-shell">
+      <div style="border:1px solid rgba(200,155,60,0.22); border-radius:2px; overflow:hidden;">
+        <iframe title="Map of Saint Vincent and the Grenadines"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-61.55%2C12.35%2C-60.95%2C13.45&layer=mapnik"
+          style="width:100%; height:420px; border:0; filter:grayscale(0.15) contrast(1.05);"
+          loading="lazy"></iframe>
+        <div style="background:var(--basalt-2); padding:10px 16px; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--ash);">
+          Live map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--ash);">OpenStreetMap</a> contributors
+        </div>
+      </div>
+
+      <div class="parish-panel" id="parish-panel">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;">
+          <button class="parish-node" data-parish="charlotte" style="all:unset; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; padding:6px 12px; border:1px solid rgba(200,155,60,0.4); border-radius:20px; color:var(--parchment);">Charlotte</button>
+          <button class="parish-node" data-parish="george" style="all:unset; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; padding:6px 12px; border:1px solid rgba(200,155,60,0.4); border-radius:20px; color:var(--parchment);">St. George</button>
+          <button class="parish-node" data-parish="andrew" style="all:unset; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; padding:6px 12px; border:1px solid rgba(200,155,60,0.4); border-radius:20px; color:var(--parchment);">St. Andrew</button>
+          <button class="parish-node" data-parish="david" style="all:unset; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; padding:6px 12px; border:1px solid rgba(200,155,60,0.4); border-radius:20px; color:var(--parchment);">St. David</button>
+          <button class="parish-node" data-parish="patrick" style="all:unset; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; padding:6px 12px; border:1px solid rgba(200,155,60,0.4); border-radius:20px; color:var(--parchment);">St. Patrick</button>
+          <button class="parish-node active" data-parish="grenadines" style="all:unset; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; padding:6px 12px; border:1px solid rgba(200,155,60,0.4); border-radius:20px; color:var(--parchment);">The Grenadines</button>
+        </div>
+        <span class="eyebrow">Parish</span>
+        <h3 id="p-title">Charlotte</h3>
+        <p id="p-body">The largest parish, home to Georgetown and the windward Kalinago-Garifuna communities of Owia, Fancy and Sandy Bay. Sites of interest include the Owia Salt Pond, the Yambou petroglyphs, and the black-sand beaches of the Atlantic coast. Recovery of agricultural land following the 2021 La Soufrière eruption remains a Trust priority here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">In Pictures</span>
+      <h2>The land the Trust protects.</h2>
+    </div>
+    <div class="card-grid" style="grid-template-columns:repeat(3,1fr);">
+      <figure style="margin:0;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fort_Charlotte_(33432046968).jpg" alt="Fort Charlotte overlooking Kingstown" style="width:100%; height:220px; object-fit:cover; border-radius:2px; display:block;">
+        <figcaption style="font-size:0.75rem; color:var(--ash); margin-top:8px; font-family:'IBM Plex Mono',monospace;">Fort Charlotte, Kingstown — Wikimedia Commons</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Heading_for_Bequia.jpg" alt="Sailing toward Bequia in the Grenadines" style="width:100%; height:220px; object-fit:cover; border-radius:2px; display:block;">
+        <figcaption style="font-size:0.75rem; color:var(--ash); margin-top:8px; font-family:'IBM Plex Mono',monospace;">Heading for Bequia — Wikimedia Commons</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/La_Soufrière_Volcano_ash_plume,_Saint_Vincent_and_the_Grenadines_-_April_9th,_2021_(51111518991).jpg" alt="La Soufrière volcano ash plume, April 2021" style="width:100%; height:220px; object-fit:cover; border-radius:2px; display:block;">
+        <figcaption style="font-size:0.75rem; color:var(--ash); margin-top:8px; font-family:'IBM Plex Mono',monospace;">La Soufrière eruption, April 2021 — Wikimedia Commons</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/West_Coast_of_Saint_Vincent_(40357776963).jpg" alt="The west coast of Saint Vincent" style="width:100%; height:220px; object-fit:cover; border-radius:2px; display:block;">
+        <figcaption style="font-size:0.75rem; color:var(--ash); margin-top:8px; font-family:'IBM Plex Mono',monospace;">West coast, Saint Vincent — Wikimedia Commons</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Welcome_sign_at_Saline_Bay.jpg" alt="Saline Bay, Mayreau, the Grenadines" style="width:100%; height:220px; object-fit:cover; border-radius:2px; display:block;">
+        <figcaption style="font-size:0.75rem; color:var(--ash); margin-top:8px; font-family:'IBM Plex Mono',monospace;">Saline Bay, Mayreau — Wikimedia Commons</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Satuye(Chatoyer)-with_his_wives_by_Agostion_Brunias_ca.1765-68.jpg" alt="Satuye (Joseph Chatoyer) with his wives, painting by Agostino Brunias, c.1765–68" style="width:100%; height:220px; object-fit:cover; border-radius:2px; display:block;">
+        <figcaption style="font-size:0.75rem; color:var(--ash); margin-top:8px; font-family:'IBM Plex Mono',monospace;">Satuye (Chatoyer), by Agostino Brunias, c.1765–68 — Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="heritage-grid">
+      <div>
+        <span class="eyebrow">Visit Us</span>
+        <h2 style="margin-top:10px; margin-bottom:20px;">The Carnegie Building, Heritage Square.</h2>
+        <p>Our headquarters and archaeological museum occupy the ground floor of the Carnegie Building, on Halifax Street opposite the Bank of St. Vincent and the Grenadines. Built in 1909 as a public library with a grant from the American philanthropist Andrew Carnegie, the building fell into disrepair in the late twentieth century before being restored — the Alliance Française now occupies the first floor, and the National Trust the ground floor.</p>
+        <p>Inside, the museum holds a collection of donated memorabilia and Amerindian archaeological artifacts tracing the islands' history from early indigenous settlement through the colonial period.</p>
+        <p>The Trust also owns the Curator's House inside the Kingstown Botanic Gardens — an 1891 colonial building restored in 2009 under a Government of SVG / European Union tourism development project. It once housed the National Collection of Pre-colonial Archaeology, curated by the late Dr. Earl I.A. Kirby (1921–2005), and the Trust plans to establish a herbarium and museum on the Gardens' history there.</p>
+      </div>
+      <div class="quote-panel" style="background:rgba(31,111,120,0.1); border-color:rgba(31,111,120,0.35);">
+        <span class="eyebrow" style="color:var(--teal);">Plan your visit</span>
+        <p style="margin-top:14px; color:var(--parchment); font-size:0.95rem;">
+          <strong>Address</strong><br>
+          Carnegie Building, Heritage Hall, Heritage Square<br>
+          Halifax Street, Kingstown<br>
+          P.O. Box 1538, St. Vincent and the Grenadines<br><br>
+          <strong>Hours</strong><br>
+          Monday – Thursday: 9am – 5pm<br>
+          Friday: 9am – 4pm<br>
+          Closed weekends &amp; public holidays<br><br>
+          <strong>Admission</strong><br>
+          $5 EC (approx. $2 US)
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="conservation">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our Mandate</span>
+      <h2>Preservation, awareness, revival.</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="eyebrow">Sites &amp; Monuments</span>
+        <h3>Historical Preservation</h3>
+        <p>The Trust assists with the preservation and management of historical monuments and sites across the mainland and Grenadines, safeguarding the country's cultural patrimony as set out in the National Trust Act of 1969.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Museum &amp; Collections</span>
+        <h3>The Archaeological Museum</h3>
+        <p>Our Carnegie Building collection brings together Amerindian artifacts and donated memorabilia, offering residents and visitors a window into Vincentian history from indigenous settlement onward.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Looking Ahead</span>
+        <h3>National Museum &amp; Art Gallery</h3>
+        <p>Working with the Ministry of Tourism, Sports and Culture, the Trust is developing plans for a National Museum and Art Gallery — part of a broader revival of public interest in Vincentian heritage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trustees">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Governance</span>
+      <h2>Council of Trustees</h2>
+      <p>The Trust is guided by a volunteer council drawn from heritage, cultural, legal and creative sectors across Saint Vincent and the Grenadines. <span class="placeholder-note">Replace with your official trustee list</span></p>
+    </div>
+    <div class="trustee-list">
+      <div class="trustee"><b>Akley Olton</b><span>Trustee</span></div>
+      <div class="trustee"><b>Trustee Name</b><span>Role</span></div>
+      <div class="trustee"><b>Trustee Name</b><span>Role</span></div>
+      <div class="trustee"><b>Trustee Name</b><span>Role</span></div>
+      <div class="trustee"><b>Trustee Name</b><span>Role</span></div>
+      <div class="trustee"><b>Trustee Name</b><span>Role</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="involved">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Get Involved</span>
+      <h2>Three ways to help.</h2>
+    </div>
+    <div class="involve-grid">
+      <div class="involve-card">
+        <div class="amt">Join</div>
+        <p>Become a member of the Trust and take part in heritage walks, clean-ups and public talks. <span class="placeholder-note">Add form link</span></p>
+      </div>
+      <div class="involve-card">
+        <div class="amt">Volunteer</div>
+        <p>Support site documentation, oral history collection, or event stewarding across the parishes.</p>
+      </div>
+      <div class="involve-card">
+        <div class="amt">Donate</div>
+        <p>Contributions fund site conservation, storm recovery, and youth heritage education. <span class="placeholder-note">Add PayPal / bank details</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>SVG National Trust</h4>
+        <p style="color:var(--ink-soft); font-size:0.9rem; max-width:320px;">Preserving the natural, historic and cultural heritage of Saint Vincent and the Grenadines for present and future generations.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Carnegie Building, Heritage Square, Halifax Street, Kingstown</li>
+          <li>P.O. Box 1538, St. Vincent and the Grenadines</li>
+          <li>Mon–Thu 9am–5pm, Fri 9am–4pm</li>
+          <li><span class="placeholder-note">Add official email / phone</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/p/St-Vincent-and-the-Grenadines-National-Trust-100067589080100/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/svgnationaltrust/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://svgnt.org/" target="_blank" rel="noopener">svgnt.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© St. Vincent and the Grenadines National Trust. Established 1969.</span>
+      <span>Unofficial companion site — built as a free static page</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const parishData = {
+    charlotte: {
+      title: "Charlotte",
+      body: "The largest parish, home to Georgetown and the windward Kalinago-Garifuna communities of Owia, Fancy and Sandy Bay. Sites of interest include the Owia Salt Pond, the Yambou petroglyphs, and the black-sand beaches of the Atlantic coast. Recovery of agricultural land following the 2021 La Soufrière eruption remains a Trust priority here."
+    },
+    george: {
+      title: "St. George",
+      body: "Home to Kingstown, the capital, with Fort Charlotte overlooking the harbour and the historic Kingstown Botanic Gardens — founded in 1765 and among the oldest botanic gardens in the Western Hemisphere. St. Mary's Cathedral and the Kingstown market are central to civic life here."
+    },
+    andrew: {
+      title: "St. Andrew",
+      body: "A leeward parish anchored by Layou, with significant Amerindian petroglyph sites and the Layou Petroglyph Park. Traditional fishing communities and access points to the interior rainforest trails make this parish a focus for both cultural and eco-heritage work."
+    },
+    david: {
+      title: "St. David",
+      body: "A rugged windward-leeward parish featuring Trinity Falls, Dark View Falls and Vermont Nature Trails. Chateaubelair serves as its main town, with strong links to the mountain interior and remaining forest reserve."
+    },
+    patrick: {
+      title: "St. Patrick",
+      body: "Home to the Falls of Baleine, Wallilabou (associated with early Pirates of the Caribbean filming) and Barrouallie, historically a whaling town. This parish carries some of the deepest maritime livelihood history on the mainland."
+    },
+    grenadines: {
+      title: "The Grenadines",
+      body: "Bequia, Mustique, Canouan, Mayreau, Union Island, Palm Island and Petit St. Vincent form a chain of distinct island communities, each with its own boatbuilding, fishing and vernacular architectural traditions. Union Island bore the brunt of Hurricane Beryl in 2024, making documentation and rebuilding support a current priority."
+    }
+  };
+
+  const nodes = document.querySelectorAll('.parish-node');
+  const titleEl = document.getElementById('p-title');
+  const bodyEl = document.getElementById('p-body');
+
+  function selectParish(key, el){
+    const d = parishData[key];
+    if(!d) return;
+    titleEl.textContent = d.title;
+    bodyEl.textContent = d.body;
+    nodes.forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  nodes.forEach(node => {
+    node.addEventListener('click', () => selectParish(node.dataset.parish, node));
+    node.addEventListener('keypress', (e) => {
+      if(e.key === 'Enter') selectParish(node.dataset.parish, node);
+    });
+  });
+
+  // mobile nav close on link click
+  document.querySelectorAll('#navlinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navlinks').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
